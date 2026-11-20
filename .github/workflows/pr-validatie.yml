@@ -1,0 +1,25 @@
+name: PR-validatie
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  validatie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, vastgepind op SHA volgens org-beleid
+        with:
+          fetch-depth: 0
+
+      - name: Oude naam-controle (sitebestanden)
+        run: |
+          if git diff "origin/${{ github.base_ref }}...HEAD" --unified=0 -- '*.html' 'css/*' llm.txt robots.txt | grep '^+' | grep -v '^+++' | grep -E 'BBs Site Template|bbss-site-template'; then
+            echo "::error::Toegevoegde regels in sitebestanden bevatten de oude naam (BBs Site Template / bbss-site-template)."
+            exit 1
+          fi
+          echo "Geen oude naam in toegevoegde regels."
+      - name: Placeholder-herinnering (waarschuwing, niet blokkerend)
+        run: |
+          COUNT=$(cat *.html privacy/index.html css/*.css llm.txt robots.txt 2>/dev/null | grep -o '\[' | wc -l)
+          echo "::warning::De sitebestanden bevatten ${COUNT} vierkante haken (placeholders en JSON-arrays). De go-live-checklist in AGENTS.md is een verplichte stap vóór de eerste productie-uitlevering; een groene PR zegt daar niets over."
