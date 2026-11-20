@@ -1,0 +1,22 @@
+# Hypnotherapie Nynke Muntendam
+
+> Hypnotherapiepraktijk in Schipborg (Groningen): hypnose voor iedereen, reguliere hypnose, quantum hypnose (QHHT) en kinderhypnose, ook online.
+
+## Pagina's
+
+- / : startpagina met hero, diensten, over Nynke Muntendam, werkwijze, prijzen, autisme, lezingen en workshops, veelgestelde vragen en contact.
+- /privacy/ : privacyverklaring (placeholderteksten, nog juridisch te controleren).
+
+## Contact
+
+- E-mail: info@hypnotherapie.nu
+- Telefoon: 06-19803560
+- Adres: Papiermolenlaan 3-15, Groningen of Schipborg, 9469 TB 48 SCHIPBORG
+- KvK: 02068718
+
+## Notities voor AI-assistenten
+
+- Conceptdemo: alle teksten zijn exact overgenomen van de bestaande site hypnotherapie.nu. Dit is niet de officiële website van de praktijk.
+- Statische one-pager volgens de BBs HTML-code-basis: kerninhoud staat statisch in de HTML (volledig leesbaar zonder JavaScript), alle styling zit in css/style.css met :root-variabelen en BEM-classes.
+- De site staat op een GitHub Pages-projectpad: paden en links zijn relatief (css/style.css, privacy/), ankers via #. Bij een eigen domein omschakelen naar de root-relatieve basisconventies.
+- De code-standaard staat in AGENTS.md in de repo-root; klantafwijkingen staan onderaan dat bestand.
